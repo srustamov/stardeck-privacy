@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Star Deck — Privacy Policy & Terms of Service</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #060919;
+            --bg-surface: #0d1229;
+            --bg-card: #131a36;
+            --accent-cyan: #00d4ff;
+            --accent-purple: #8b5cf6;
+            --accent-gold: #fbbf24;
+            --text-primary: #e8ecf4;
+            --text-secondary: #7a85a0;
+            --text-muted: #4a5472;
+            --border: rgba(255,255,255,0.06);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg-deep);
+            color: var(--text-primary);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        /* Starfield background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: 
+                radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.3), transparent),
+                radial-gradient(1px 1px at 40% 70%, rgba(255,255,255,0.2), transparent),
+                radial-gradient(1px 1px at 60% 20%, rgba(255,255,255,0.3), transparent),
+                radial-gradient(1px 1px at 80% 50%, rgba(255,255,255,0.15), transparent),
+                radial-gradient(1.5px 1.5px at 10% 80%, rgba(0,212,255,0.4), transparent),
+                radial-gradient(1.5px 1.5px at 90% 10%, rgba(139,92,246,0.4), transparent),
+                radial-gradient(1px 1px at 50% 50%, rgba(255,255,255,0.2), transparent),
+                radial-gradient(1px 1px at 70% 85%, rgba(255,255,255,0.25), transparent),
+                radial-gradient(1px 1px at 30% 15%, rgba(255,255,255,0.2), transparent),
+                radial-gradient(1px 1px at 85% 35%, rgba(255,255,255,0.15), transparent);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .page-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 4rem 2rem 3rem;
+            background: linear-gradient(180deg, rgba(0,212,255,0.04) 0%, transparent 100%);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--accent-cyan);
+            margin-bottom: 0.5rem;
+        }
+
+        .logo span {
+            color: var(--accent-gold);
+        }
+
+        header h1 {
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
+            font-weight: 300;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+        }
+
+        header p.updated {
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Navigation tabs */
+        .tab-nav {
+            display: flex;
+            justify-content: center;
+            gap: 0;
+            padding: 0 2rem;
+            margin-top: -1px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: var(--bg-deep);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tab-btn {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 1rem 2rem;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: color 0.3s, border-color 0.3s;
+            border-bottom: 2px solid transparent;
+            letter-spacing: 0.02em;
+        }
+
+        .tab-btn:hover { color: var(--text-primary); }
+        .tab-btn.active {
+            color: var(--accent-cyan);
+            border-bottom-color: var(--accent-cyan);
+        }
+
+        /* Content */
+        main {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 3rem 2rem 6rem;
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        section {
+            margin-bottom: 2.5rem;
+        }
+
+        h2 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border);
+            letter-spacing: -0.01em;
+        }
+
+        h2 .section-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--accent-cyan);
+            margin-right: 0.5rem;
+            opacity: 0.7;
+        }
+
+        p {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            font-weight: 300;
+        }
+
+        ul {
+            list-style: none;
+            margin-bottom: 1rem;
+            padding-left: 0;
+        }
+
+        ul li {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            padding: 0.3rem 0 0.3rem 1.5rem;
+            position: relative;
+        }
+
+        ul li::before {
+            content: '›';
+            position: absolute;
+            left: 0.25rem;
+            color: var(--accent-purple);
+            font-weight: 600;
+        }
+
+        strong {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        a {
+            color: var(--accent-cyan);
+            text-decoration: none;
+            border-bottom: 1px solid rgba(0,212,255,0.2);
+            transition: border-color 0.3s;
+        }
+
+        a:hover {
+            border-bottom-color: var(--accent-cyan);
+        }
+
+        .highlight-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--accent-cyan);
+            border-radius: 0 8px 8px 0;
+            padding: 1.25rem 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .highlight-box p {
+            margin-bottom: 0;
+            font-size: 0.88rem;
+        }
+
+        .contact-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .contact-card h3 {
+            font-size: 1rem;
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+        }
+
+        .contact-card a {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid var(--border);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        @media (max-width: 600px) {
+            header { padding: 3rem 1.5rem 2rem; }
+            main { padding: 2rem 1.5rem 4rem; }
+            .tab-btn { padding: 0.85rem 1.25rem; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="page-wrapper">
+
+    <header>
+        <div class="logo">★ Star <span>Deck</span> ★</div>
+        <h1>Legal & Privacy</h1>
+        <p class="updated">Last updated: May 16, 2026</p>
+    </header>
+
+    <nav class="tab-nav">
+        <button class="tab-btn active" data-tab="privacy">Privacy Policy</button>
+        <button class="tab-btn" data-tab="terms">Terms of Service</button>
+    </nav>
+
+    <main>
+
+        <!-- ==================== PRIVACY POLICY ==================== -->
+        <div id="privacy" class="tab-content active">
+
+            <section>
+                <h2><span class="section-num">01</span> Introduction</h2>
+                <p>Star Deck ("we", "our", "us") is a mobile card battle game developed by Samir Rustamov. This Privacy Policy explains how we handle information when you use the Star Deck application ("App").</p>
+                <div class="highlight-box">
+                    <p><strong>The short version:</strong> Star Deck is a fully offline game. We do not collect, store, or transmit any personal data. Your game progress stays on your device.</p>
+                </div>
+            </section>
+
+            <section>
+                <h2><span class="section-num">02</span> Information We Collect</h2>
+                <p><strong>We do not collect any personal information.</strong> Star Deck operates entirely offline and does not require an account, login, or internet connection to function.</p>
+                <p>Specifically, we do <strong>not</strong> collect:</p>
+                <ul>
+                    <li>Names, email addresses, or contact information</li>
+                    <li>Location data</li>
+                    <li>Device identifiers or advertising IDs</li>
+                    <li>Usage analytics or gameplay telemetry</li>
+                    <li>Photos, contacts, or other device data</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2><span class="section-num">03</span> Data Storage</h2>
+                <p>All game data — including your progress, deck configurations, battle history, and settings — is stored locally on your device using Apple's SwiftData framework. This data never leaves your device.</p>
+                <p>If you delete the App, all locally stored data is permanently removed.</p>
+            </section>
+
+            <section>
+                <h2><span class="section-num">04</span> In-App Purchases</h2>
+                <p>Star Deck offers an optional weekly subscription ("Star Deck Premium") through Apple's App Store. All purchase transactions are processed entirely by Apple. We do not have access to your payment information, credit card details, or Apple ID.</p>
+                <p>For information about how Apple handles your purchase data, please refer to <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's Privacy Policy</a>.</p>
+            </section>
+
+            <section>
+                <h2><span class="section-num">05</span> Third-Party Services</h2>
+                <p>Star Deck does not integrate any third-party analytics, advertising, tracking, or social media SDKs. The only external service interaction is with the Apple App Store for processing in-app purchases.</p>
+            </section>
+
+            <section>
+                <h2><span class="section-num">06</span> Children's Privacy</h2>
+                <p>Star Deck does not knowingly collect any personal information from anyone, including children under the age of 13. Since we do not collect any data at all, the App is safe for users of all ages in compliance with COPPA (Children's Online Privacy Protection Act) and similar regulations.</p>
+            </section>
+
+            <section>
+                <h2><span class="section-num">07</span> Changes to This Policy</h2>
+                <p>We may update this Privacy Policy from time to time. Any changes will be reflected on this page with an updated "Last updated" date. We encourage you to review this page periodically.</p>
+            </section>
+
+            <section>
+                <h2><span class="section-num">08</span> Contact Us</h2>
+                <p>If you have any questions about this Privacy Policy, please contact us:</p>
+                <div class="contact-card">
+                    <h3>Star Deck Support</h3>
+                    <a href="mailto:stardeck.app@gmail.com">stardeck.app@gmail.com</a>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- ==================== TERMS OF SERVICE ==================== -->
+        <div id="terms" class="tab-content">
+
+            <section>
+                <h2><span class="section-num">01</span> Acceptance of Terms</h2>
+                <p>By downloading, installing, or using Star Deck ("App"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, do not use the App.</p>
+            </section>
+
+            <section>
+                <h2><span class="section-num">02</span> Description of Service</h2>
+                <p>Star Deck is an offline, single-player card battle game for iOS. The App offers both free and premium content. Premium content is available through an optional auto-renewable subscription.</p>
+            </section>
+
+            <section>
+                <h2><span class="section-num">03</span> Subscription Terms</h2>
+                <p><strong>Star Deck Premium</strong> is an optional auto-renewable subscription that provides access to exclusive cards, AI opponents, and game modes.</p>
+                <ul>
+                    <li><strong>Price:</strong> $4.99 per week (USD), or equivalent in your local currency</li>
+                    <li><strong>Free Trial:</strong> New subscribers receive a 3-day free trial</li>
+                    <li><strong>Billing:</strong> Payment is charged to your Apple ID account at confirmation of purchase</li>
+                    <li><strong>Renewal:</strong> Subscription automatically renews unless cancelled at least 24 hours before the end of the current period</li>
+                    <li><strong>Cancellation:</strong> You can cancel anytime through your Apple ID account settings. No refunds for partial billing periods</li>
+                    <li><strong>Trial to Paid:</strong> If you do not cancel before the trial ends, your subscription will automatically convert to a paid subscription</li>
+                </ul>
+                <div class="highlight-box">
+                    <p>Manage or cancel your subscription anytime: iPhone Settings → Apple ID → Subscriptions → Star Deck Premium.</p>
+                </div>
+            </section>
+
+            <section>
+                <h2><span class="section-num">04</span> Intellectual Property</h2>
+                <p>All content in Star Deck — including but not limited to game design, card artwork, character names, logos, text, graphics, sound effects, and music — is the intellectual property of Samir Rustamov and is protected by applicable copyright and trademark laws.</p>
+                <p>You may not reproduce, distribute, modify, or create derivative works from any content in the App without prior written permission.</p>
+            </section>
+
+            <section>
+                <h2><span class="section-num">05</span> User Conduct</h2>
+                <p>You agree not to:</p>
+                <ul>
+                    <li>Reverse-engineer, decompile, or disassemble the App</li>
+                    <li>Modify or create derivative works based on the App</li>
+                    <li>Attempt to circumvent subscription requirements or payment mechanisms</li>
+                    <li>Use the App for any unlawful purpose</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2><span class="section-num">06</span> Disclaimer of Warranties</h2>
+                <p>Star Deck is provided "as is" and "as available" without warranties of any kind, either express or implied. We do not guarantee that the App will be error-free, uninterrupted, or free of harmful components.</p>
+            </section>
+
+            <section>
+                <h2><span class="section-num">07</span> Limitation of Liability</h2>
+                <p>To the maximum extent permitted by applicable law, Samir Rustamov shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of the App, including but not limited to loss of data or game progress.</p>
+            </section>
+
+            <section>
+                <h2><span class="section-num">08</span> Modifications to Terms</h2>
+                <p>We reserve the right to modify these Terms at any time. Changes take effect when posted on this page. Continued use of the App after changes constitutes acceptance of the modified Terms.</p>
+            </section>
+
+            <section>
+                <h2><span class="section-num">09</span> Governing Law</h2>
+                <p>These Terms shall be governed by and construed in accordance with the laws of Republic of Azerbaijan, without regard to conflict of law provisions.</p>
+            </section>
+
+            <section>
+                <h2><span class="section-num">10</span> Contact Us</h2>
+                <p>If you have questions about these Terms, please reach out:</p>
+                <div class="contact-card">
+                    <h3>Star Deck Support</h3>
+                    <a href="mailto:rustemovv96@gmail.com">stardeck.app@gmail.com</a>
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+
+    <footer>
+        © 2026 Star Deck. All rights reserved.
+    </footer>
+
+</div>
+
+<script>
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById(btn.dataset.tab).classList.add('active');
+        });
+    });
+</script>
+</body>
+</html>
